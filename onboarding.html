@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join the Waitlist — okoyeframer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --text: #1a1a1a; --muted: #6b6b6b; --faint: #c8c8c8;
+      --border: #e8e8e8; --bg: #f5f5f5; --surf: #ffffff;
+      --green: #22c55e; --blue: #2563eb;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--surf);
+    }
+
+    .tb-logo {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .tb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s ease-in-out infinite; }
+
+    .tb-step {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--faint);
+    }
+
+    /* ── PROGRESS ── */
+    .progress-wrap {
+      height: 3px;
+      background: var(--border);
+    }
+
+    .progress-line {
+      height: 100%;
+      background: var(--text);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    .card {
+      background: var(--surf);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 44px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow:
+        0 2px 0 0 #d4d4d4,
+        0 8px 32px rgba(0,0,0,0.08),
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 0 -1px 0 rgba(0,0,0,0.03);
+    }
+
+    /* ── STEP ── */
+    .step { display: none; }
+    .step.active { display: block; animation: fadeUp 0.35s ease forwards; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .step-badge-num {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--text);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .step-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    /* ── FIELD ── */
+    .field { margin-bottom: 16px; }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    .field input[type=text],
+    .field input[type=email],
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #f0f0f0;
+      border: 1.5px solid #c8c8c8;
+      border-top-color: #b8b8b8;
+      border-radius: 10px;
+      outline: none;
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.07), inset 0 1px 2px rgba(0,0,0,0.05), 0 1px 0 rgba(255,255,255,0.9);
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      resize: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      background: #f7f7f7;
+      border-color: #1a1a1a;
+      border-top-color: #111;
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.06), 0 0 0 3px rgba(0,0,0,0.07), 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    .field textarea { min-height: 80px; line-height: 1.5; }
+    .field input::placeholder,
+    .field textarea::placeholder { color: #aaa; }
+
+    /* ── OPTION CARDS ── */
+    .options { display: flex; flex-direction: column; gap: 8px; }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      background: var(--surf);
+      user-select: none;
+    }
+
+    .option:hover {
+      border-color: #bbb;
+      background: #fafafa;
+    }
+
+    .option.selected {
+      border-color: var(--text);
+      background: #fafafa;
+      box-shadow: 0 0 0 3px rgba(26,26,26,0.07);
+    }
+
+    .option-radio {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .option.selected .option-radio {
+      border-color: var(--text);
+      background: var(--text);
+    }
+
+    .option.selected .option-radio::after {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .option-text { font-size: 13.5px; font-weight: 500; }
+    .option-sub  { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+
+    /* ── MULTI SELECT ── */
+    .option.multi .option-radio {
+      border-radius: 5px;
+    }
+
+    .option.multi.selected .option-radio {
+      border-color: var(--text);
+      background: var(--text);
+    }
+
+    .option.multi.selected .option-radio::after {
+      content: '✓';
+      font-size: 9px;
+      font-weight: 700;
+      color: #fff;
+      border-radius: 0;
+      width: auto; height: auto;
+      background: transparent;
+    }
+
+    /* ── ACTIONS ── */
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 28px;
+      align-items: center;
+    }
+
+    .btn-next {
+      flex: 1;
+      padding: 13px 20px;
+      background: linear-gradient(180deg, #383838 0%, #181818 100%);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid #1a1a1a;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 0 #1a1a1a, 0 3px 8px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.11);
+      transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+    }
+
+    .btn-next:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 0 0 #1a1a1a, 0 5px 14px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.11);
+    }
+
+    .btn-next:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 0 #1a1a1a, inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .btn-next:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-back {
+      padding: 13px 18px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-back:hover { border-color: #bbb; color: var(--text); }
+
+    /* ── SUCCESS ── */
+    #step-done .check-wrap {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    #step-done .check-wrap svg {
+      width: 24px; height: 24px;
+      color: #15803d;
+    }
+
+    #step-done .step-title { font-size: 24px; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .back-link:hover { color: var(--text); }
+
+    /* error */
+    .field-error {
+      font-size: 11.5px;
+      color: #ef4444;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .field-error.show { display: block; }
+
+    @media (max-width: 560px) {
+      .card { padding: 32px 24px; border-radius: 16px; }
+      .topbar { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="tb-logo">
+    <span class="tb-dot"></span>
+    okoyeframer
+  </a>
+  <span class="tb-step" id="step-indicator">Step 1 of 4</span>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-line" id="progress-line" style="width:25%"></div>
+</div>
+
+<div class="main">
+  <div class="card">
+
+    <!-- STEP 1: Email confirm -->
+    <div class="step active" id="step-1">
+      <div class="step-badge"><span class="step-badge-num">1</span> Getting started</div>
+      <div class="step-title">What's your email?</div>
+      <div class="step-sub">We'll send you first access and your founding price when the template launches.</div>
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="q-email" placeholder="you@example.com" autocomplete="email" />
+        <div class="field-error" id="email-err">Please enter a valid email address.</div>
+      </div>
+      <div class="actions">
+        <button class="btn-next" onclick="goNext(1)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Plugin creator status -->
+    <div class="step" id="step-2">
+      <div class="step-badge"><span class="step-badge-num">2</span> About you</div>
+      <div class="step-title">Have you built a Framer plugin before?</div>
+      <div class="step-sub">No right or wrong answer — helps me understand who's joining.</div>
+      <div class="options" id="q2-options">
+        <div class="option" data-val="yes_published" onclick="selectOption(this,'q2')">
+          <div class="option-radio"></div>
+          <div>
+            <div class="option-text">Yes — I've published one or more plugins</div>
+            <div class="option-sub">Available on the Framer Marketplace</div>
+          </div>
+        </div>
+        <div class="option" data-val="yes_wip" onclick="selectOption(this,'q2')">
+          <div class="option-radio"></div>
+          <div>
+            <div class="option-text">Yes — I'm building one right now</div>
+            <div class="option-sub">Work in progress, not published yet</div>
+          </div>
+        </div>
+        <div class="option" data-val="planning" onclick="selectOption(this,'q2')">
+          <div class="option-radio"></div>
+          <div>
+            <div class="option-text">Not yet — but I'm planning to</div>
+            <div class="option-sub">Interested in building one soon</div>
+          </div>
+        </div>
+        <div class="option" data-val="exploring" onclick="selectOption(this,'q2')">
+          <div class="option-radio"></div>
+          <div>
+            <div class="option-text">Just exploring for now</div>
+            <div class="option-sub">Curious about the space</div>
+          </div>
+        </div>
+      </div>
+      <div class="field-error" id="q2-err" style="margin-top:8px;">Please select an option.</div>
+      <div class="actions">
+        <button class="btn-back" onclick="goBack(2)">← Back</button>
+        <button class="btn-next" onclick="goNext(2)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: What's the problem -->
+    <div class="step" id="step-3">
+      <div class="step-badge"><span class="step-badge-num">3</span> The pain</div>
+      <div class="step-title">What's your biggest struggle with showcasing your plugin?</div>
+      <div class="step-sub">Pick everything that applies. This shapes what I build.</div>
+      <div class="options" id="q3-options">
+        <div class="option multi" data-val="no_page" onclick="selectMulti(this)">
+          <div class="option-radio"></div>
+          <div class="option-text">I don't have a proper page — just the Marketplace listing</div>
+        </div>
+        <div class="option multi" data-val="build_time" onclick="selectMulti(this)">
+          <div class="option-radio"></div>
+          <div class="option-text">Building one from scratch takes too long</div>
+        </div>
+        <div class="option multi" data-val="looks_bad" onclick="selectMulti(this)">
+          <div class="option-radio"></div>
+          <div class="option-text">My current page looks unprofessional</div>
+        </div>
+        <div class="option multi" data-val="low_installs" onclick="selectMulti(this)">
+          <div class="option-radio"></div>
+          <div class="option-text">Low install numbers despite good feedback</div>
+        </div>
+        <div class="option multi" data-val="conversion" onclick="selectMulti(this)">
+          <div class="option-radio"></div>
+          <div class="option-text">Visitors don't convert to installs</div>
+        </div>
+      </div>
+      <div class="field-error" id="q3-err" style="margin-top:8px;">Please select at least one.</div>
+      <div class="actions">
+        <button class="btn-back" onclick="goBack(3)">← Back</button>
+        <button class="btn-next" onclick="goNext(3)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Willingness to pay -->
+    <div class="step" id="step-4">
+      <div class="step-badge"><span class="step-badge-num">4</span> Last one</div>
+      <div class="step-title">What would you pay for a ready-made plugin showcase template?</div>
+      <div class="step-sub">The founding price is $19. What's your honest take?</div>
+      <div class="options" id="q4-options">
+        <div class="option" data-val="yes_19" onclick="selectOption(this,'q4')">
+          <div class="option-radio"></div>
+          <div class="option-text">$19 is fair — I'd pay that today</div>
+        </div>
+        <div class="option" data-val="yes_lower" onclick="selectOption(this,'q4')">
+          <div class="option-radio"></div>
+          <div class="option-text">I'd pay $10–15, not more</div>
+        </div>
+        <div class="option" data-val="free_only" onclick="selectOption(this,'q4')">
+          <div class="option-radio"></div>
+          <div class="option-text">Only if it's free</div>
+        </div>
+        <div class="option" data-val="depends" onclick="selectOption(this,'q4')">
+          <div class="option-radio"></div>
+          <div class="option-text">Depends on how good it is</div>
+        </div>
+      </div>
+      <div class="field-error" id="q4-err" style="margin-top:8px;">Please select an option.</div>
+
+      <div class="field" style="margin-top:20px;">
+        <label>Anything else you want me to know? <span style="font-weight:400;color:var(--faint)">(optional)</span></label>
+        <textarea id="q-note" placeholder="Your plugin name, what you're building, feedback on the idea..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn-back" onclick="goBack(4)">← Back</button>
+        <button class="btn-next" onclick="goNext(4)">Join the Waitlist →</button>
+      </div>
+    </div>
+
+    <!-- DONE -->
+    <div class="step" id="step-done">
+      <div class="check-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="step-title">You're on the list. 🎉</div>
+      <p style="font-size:14px;color:var(--muted);margin-top:10px;line-height:1.7;">
+        Thanks for answering — every response shapes what I build.<br>
+        I'll email you before launch with first access and your founding price.
+      </p>
+      <a href="index.html" class="back-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to the site
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const TOTAL_STEPS = 4;
+  let currentStep = 1;
+  const answers = { email:'', q2:'', q3:[], q4:'', note:'' };
+
+  // Pre-fill email from sessionStorage (passed from index.html)
+  window.addEventListener('DOMContentLoaded', () => {
+    const pending = sessionStorage.getItem('wl_pending_email') || '';
+    if (pending) {
+      document.getElementById('q-email').value = pending;
+    }
+  });
+
+  function updateProgress(step) {
+    const pct = (step / TOTAL_STEPS) * 100;
+    document.getElementById('progress-line').style.width = pct + '%';
+    document.getElementById('step-indicator').textContent =
+      step <= TOTAL_STEPS ? `Step ${step} of ${TOTAL_STEPS}` : 'Complete';
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    const target = n > TOTAL_STEPS ? document.getElementById('step-done') : document.getElementById('step-' + n);
+    if (target) target.classList.add('active');
+    updateProgress(n);
+    currentStep = n;
+  }
+
+  function goBack(from) { showStep(from - 1); }
+
+  function goNext(from) {
+    // Validate
+    if (from === 1) {
+      const email = document.getElementById('q-email').value.trim();
+      const err = document.getElementById('email-err');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        err.classList.add('show'); return;
+      }
+      err.classList.remove('show');
+      answers.email = email;
+      sessionStorage.removeItem('wl_pending_email');
+    }
+
+    if (from === 2) {
+      const err = document.getElementById('q2-err');
+      if (!answers.q2) { err.classList.add('show'); return; }
+      err.classList.remove('show');
+    }
+
+    if (from === 3) {
+      const err = document.getElementById('q3-err');
+      if (!answers.q3.length) { err.classList.add('show'); return; }
+      err.classList.remove('show');
+    }
+
+    if (from === 4) {
+      const err = document.getElementById('q4-err');
+      if (!answers.q4) { err.classList.add('show'); return; }
+      err.classList.remove('show');
+      answers.note = document.getElementById('q-note').value.trim();
+
+      // SAVE submission to localStorage
+      saveSubmission();
+      showStep(5); // done
+      return;
+    }
+
+    showStep(from + 1);
+  }
+
+  function selectOption(el, key) {
+    el.closest('.options').querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    answers[key] = el.dataset.val;
+    // clear any error
+    const err = document.getElementById(key + '-err');
+    if (err) err.classList.remove('show');
+  }
+
+  function selectMulti(el) {
+    el.classList.toggle('selected');
+    answers.q3 = Array.from(
+      document.querySelectorAll('#q3-options .option.selected')
+    ).map(o => o.dataset.val);
+    const err = document.getElementById('q3-err');
+    if (answers.q3.length) err.classList.remove('show');
+  }
+
+  function saveSubmission() {
+    try {
+      const existing = JSON.parse(localStorage.getItem('wl_submissions') || '[]');
+      const entry = {
+        id: Date.now(),
+        ts: new Date().toISOString(),
+        email: answers.email,
+        plugin_experience: answers.q2,
+        pain_points: answers.q3,
+        willingness_to_pay: answers.q4,
+        note: answers.note,
+        status: 'new'
+      };
+      existing.unshift(entry); // newest first
+      localStorage.setItem('wl_submissions', JSON.stringify(existing));
+    } catch(e) {
+      console.error('Could not save submission', e);
+    }
+  }
+
+  // Enter key support
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && currentStep <= TOTAL_STEPS) {
+      goNext(currentStep);
+    }
+  });
+</script>
+</body>
+</html>

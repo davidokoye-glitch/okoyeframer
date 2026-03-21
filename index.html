@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>okoyeframer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="/ChatGPT Image Feb 4, 2026, 02_42_56 PM.png">
+  <title>Plugin Showcase Template — okoyeframer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -15,109 +14,1006 @@
       --faint: #c8c8c8;
       --border: #e8e8e8;
       --bg: #ffffff;
+      --surface: #fafafa;
+      --accent: #1a1a1a;
     }
 
-    html, body {
-      height: 100%;
+    html.dark {
+      --text: #f0f0f0;
+      --muted: #888;
+      --faint: #444;
+      --border: #2a2a2a;
+      --bg: #111111;
+      --surface: #181818;
+      --accent: #f0f0f0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
       background: var(--bg);
       color: var(--text);
       font-family: 'Inter', sans-serif;
       font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    body {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    main {
-      flex: 1;
+    /* ─── DARK MODE TOGGLE ─── */
+    .theme-toggle {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-    }
-
-    .container {
-      max-width: 500px;
-      width: 100%;
-      opacity: 0;
-      transform: translateY(16px);
-      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-    }
-
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── Profile card ── */
-    .profile-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      background: #fafafa;
+      width: 36px;
+      height: 36px;
+      background: none;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-
-    .avatar-wrap {
-      position: relative;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
       flex-shrink: 0;
     }
 
-    .avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      overflow: hidden;
-      box-shadow: 0 0 0 1.5px #d8d8d8, 0 2px 6px rgba(0,0,0,0.12);
+    .theme-toggle:hover {
+      background: var(--surface);
+      color: var(--text);
     }
 
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
+    .theme-toggle svg { width: 15px; height: 15px; }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    html.dark .theme-toggle .icon-sun { display: block; }
+    html.dark .theme-toggle .icon-moon { display: none; }
+
+    /* ══ DARK MODE — COMPREHENSIVE OVERRIDES ══ */
+
+    /* Nav */
+    html.dark nav { background: var(--bg); }
+    html.dark .nav-tagline { color: var(--faint); }
+    html.dark .nav-cta:hover { background: var(--text); color: var(--bg); }
+    html.dark .nav-link:hover { background: var(--surface); }
+
+    /* Theme toggle */
+    html.dark .theme-toggle { border-color: var(--border); color: var(--muted); }
+    html.dark .theme-toggle .icon-sun { display: block; }
+    html.dark .theme-toggle .icon-moon { display: none; }
+
+    /* Hero */
+    html.dark .hero-badge { background: var(--surface); border-color: var(--border); color: var(--muted); }
+    html.dark .hero h1 { color: var(--text); }
+    html.dark .hero h1 em::after { background: var(--text); opacity: 0.3; }
+    html.dark .hero-sub { color: var(--muted); }
+    html.dark .hero-microcopy { color: var(--faint); }
+
+    /* Proof bar */
+    html.dark .proof-bar { background: var(--surface); border-color: var(--border); }
+    html.dark .proof-item { color: var(--muted); }
+    html.dark .proof-count { color: var(--text); }
+    html.dark .proof-divider { background: var(--border); }
+
+    /* Sections preview wireframes */
+    html.dark .sc-wireframe {
+      background: linear-gradient(180deg, #161616 0%, #1a1a1a 100%);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.4), inset 0 1px 2px rgba(0,0,0,0.3), inset 0 -1px 0 rgba(255,255,255,0.03);
+    }
+    html.dark .sk { background: #2e2e2e; }
+    html.dark .sk-dark { background: #3a3a3a; }
+    html.dark .sk-darker { background: #484848; }
+    html.dark .sk-black { background: #d0d0d0; border-radius: 7px; }
+    html.dark .sk-outline { background: transparent; border-color: #3a3a3a; }
+    html.dark .wf-tweet { background: #1c1c1c; border-color: var(--border); }
+    html.dark .wf-feature-item { background: #1c1c1c; border-color: var(--border); }
+    html.dark .wf-price-card { background: #1c1c1c; border-color: var(--border); }
+    html.dark .wf-price-card.featured { background: #e0e0e0; border-color: #e0e0e0; }
+    html.dark .wf-demo-main { background: #2a2a2a; }
+    html.dark .mock-thumb { background: #1c1c1c; border-color: var(--border); }
+
+    /* Section cards */
+    html.dark .section-card { background: var(--surface); border-color: var(--border); box-shadow: 0 2px 0 0 #000, 0 4px 14px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06), inset 0 -1px 0 rgba(0,0,0,0.25); }
+    html.dark .section-card:hover { border-color: #3a3a3a; box-shadow: 0 4px 0 0 #000, 0 12px 28px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.07), inset 0 -1px 0 rgba(0,0,0,0.3); }
+    html.dark .sc-meta { background: var(--surface); }
+    html.dark .sc-name { color: var(--text); }
+    html.dark .sc-desc { color: var(--muted); }
+    html.dark .sc-num { color: var(--faint); }
+
+    /* Progress bar */
+    html.dark .progress-bar-wrap { background: var(--surface); border-color: var(--border); }
+    html.dark .progress-track { background: #2a2a2a; }
+    html.dark .progress-badge { background: var(--bg); border-color: var(--border); color: var(--muted); }
+    html.dark .progress-label { color: var(--text); }
+    html.dark .progress-pct { color: var(--muted); }
+    html.dark .progress-note { color: var(--faint); }
+
+    /* Features section */
+    html.dark .features-section { background: var(--surface); border-color: var(--border); }
+    html.dark .features-grid { background: var(--border); border-color: var(--border); }
+    html.dark .feature-card { background: var(--surface); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), inset 0 -1px 0 rgba(0,0,0,0.2); }
+    html.dark .feature-card:hover { background: #222; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), inset 0 -1px 0 rgba(0,0,0,0.25); }
+    html.dark .feature-icon { background: var(--bg); border-color: var(--border); }
+    html.dark .feature-title { color: var(--text); }
+    html.dark .feature-desc { color: var(--muted); }
+
+    /* Included / pricing */
+    html.dark .included-section { background: var(--bg); }
+    html.dark .included-item { border-color: var(--border); }
+    html.dark .included-item-text { color: var(--text); }
+    html.dark .included-item-text span { color: var(--muted); }
+    html.dark .included-check { background: #0d2d1a; border-color: #1a4a2e; }
+    html.dark .included-card { background: var(--surface); border-color: var(--border); box-shadow: 0 2px 0 0 #000, 0 6px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06), inset 0 -2px 0 rgba(0,0,0,0.3); }
+    html.dark .included-card-label { color: var(--faint); }
+    html.dark .included-price { color: var(--text); }
+    html.dark .included-price-orig { color: var(--faint); }
+    html.dark .included-price-note { color: var(--muted); }
+    html.dark .included-card-guarantee { color: var(--faint); }
+
+    /* About */
+    html.dark .about-section { background: var(--surface); border-color: var(--border); }
+    html.dark .about-profile { background: var(--bg); border-color: var(--border); box-shadow: none; }
+    html.dark .about-name { color: var(--text); }
+    html.dark .about-meta { color: var(--muted); }
+    html.dark .about-tag { background: var(--surface); border-color: var(--border); color: var(--muted); }
+    html.dark .about-text h3 { color: var(--text); }
+    html.dark .about-text p { color: var(--muted); }
+    html.dark .about-x-link { color: #1a1a1a !important; background: linear-gradient(180deg,#efefef,#d8d8d8); border-color: #aaa; box-shadow: 0 2px 0 0 #888, inset 0 1px 0 rgba(255,255,255,0.9); }
+
+    /* FAQ */
+    html.dark .faq-section { background: var(--bg); }
+    html.dark .faq-item { border-color: var(--border); }
+    html.dark .faq-q { color: var(--text); }
+    html.dark .faq-a p { color: var(--muted); }
+
+    /* Final CTA */
+    html.dark .final-cta { background: var(--surface); border-color: var(--border); }
+    html.dark .final-cta h2 { color: var(--text); }
+    html.dark .final-cta p { color: var(--muted); }
+    html.dark .final-microcopy { color: var(--faint); }
+
+    /* Inputs */
+    html.dark input[type="email"] {
+      background: #1a1a1a !important;
+      border-color: #2e2e2e !important;
+      border-top-color: #222 !important;
+      color: var(--text) !important;
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.35), inset 0 1px 2px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.04) !important;
+    }
+    html.dark input[type="email"]::placeholder { color: #555 !important; }
+    html.dark input[type="email"]:focus {
+      background: #1e1e1e !important;
+      border-color: #666 !important;
+      border-top-color: #555 !important;
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.3), inset 0 1px 2px rgba(0,0,0,0.2), 0 0 0 3px rgba(255,255,255,0.06), 0 1px 0 rgba(255,255,255,0.04) !important;
     }
 
-    .avatar-status {
+    /* Footer */
+    html.dark footer { background: var(--bg); border-color: var(--border); }
+    html.dark .footer-logo { color: var(--text); }
+    html.dark .footer-link { color: var(--faint); }
+    html.dark .footer-copy { color: var(--faint); }
+
+    /* Section labels */
+    html.dark .section-label { color: var(--muted); }
+    html.dark .section-label::before { background: var(--border); }
+
+    /* dark mode buttons */
+    html.dark .hero-form button,
+    html.dark .final-form button,
+    html.dark .included-card-cta {
+      box-shadow: 0 3px 0 0 #000, 0 4px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    html.dark .hero-form button:hover,
+    html.dark .final-form button:hover,
+    html.dark .included-card-cta:hover {
+      filter: none;
+      background: linear-gradient(180deg, #4a4a4a 0%, #222 100%);
+      box-shadow: 0 5px 0 0 #000, 0 8px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      height: 52px;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* scroll-read progress line */
+    .nav-progress {
       position: absolute;
-      bottom: 1px;
-      right: 1px;
-      width: 10px;
-      height: 10px;
+      bottom: -1px; left: 0;
+      height: 1.5px;
+      width: 0%;
+      background: var(--text);
+      transition: width 0.08s linear;
+      z-index: 2;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    /* ── left cluster ── */
+    .nav-left {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .nav-logo {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 28px;
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .nav-logo-dot {
+      width: 6px; height: 6px;
       border-radius: 50%;
       background: #22c55e;
-      border: 2px solid #fafafa;
+      animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
     }
 
-    .profile-info { flex: 1; min-width: 0; }
+    .nav-tagline {
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--faint);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
 
-    .profile-name {
+    /* ── right cluster ── */
+    .nav-right {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .nav-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      border-left: 1px solid var(--border);
+      transition: color 0.15s, background 0.15s;
+      letter-spacing: -0.1px;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .nav-cta-wrap {
+      display: flex;
+      align-items: stretch;
+      border-left: 1px solid var(--border);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 24px;
+      background: transparent;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .nav-cta:active {
+      background: #333;
+      color: #fff;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 130px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f4f4f4;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.5s 0.1s forwards;
+    }
+
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: pulse 2s ease-in-out infinite; }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -1.8px;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.55s 0.2s forwards;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 3px;
+      background: var(--text);
+      border-radius: 2px;
+      opacity: 0.18;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 480px;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.55s 0.3s forwards;
+    }
+
+    /* ─── EMAIL FORM (hero) ─── */
+    .hero-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 400px;
+      opacity: 0;
+      animation: fadeUp 0.55s 0.4s forwards;
+    }
+
+    .hero-form input[type="email"] {
+      width: 100%;
+      padding: 13px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #f0f0f0;
+      border: 1.5px solid #c8c8c8;
+      border-top-color: #b8b8b8;
+      border-radius: 10px;
+      outline: none;
+      box-shadow:
+        inset 0 3px 6px rgba(0,0,0,0.09),
+        inset 0 1px 2px rgba(0,0,0,0.07),
+        0 1px 0 rgba(255,255,255,0.9);
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .hero-form input[type="email"]::placeholder { color: #aaa; }
+
+    .hero-form input[type="email"]:focus {
+      background: #f7f7f7;
+      border-color: #1a1a1a;
+      border-top-color: #111;
+      box-shadow:
+        inset 0 3px 6px rgba(0,0,0,0.08),
+        inset 0 1px 2px rgba(0,0,0,0.05),
+        0 0 0 3px rgba(0,0,0,0.07),
+        0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    .hero-form button {
+      width: 100%;
+      padding: 13px 20px;
+      background: linear-gradient(180deg, #383838 0%, #181818 100%);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
       font-size: 13.5px;
       font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: -0.1px;
+      border: 1px solid #1a1a1a;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 0 #1a1a1a, 0 3px 8px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.11);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
     }
 
-    .profile-meta {
+    .hero-form button:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 3px 0 0 #1a1a1a, 0 5px 14px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.11);
+    }
+
+    .hero-form button:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 #0a0a0a, 0 2px 4px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .hero-form button.loading { opacity: 0.7; cursor: not-allowed; pointer-events: none; }
+
+    .hero-form-success {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: #15803d;
+      font-weight: 500;
+    }
+
+    .hero-microcopy {
       font-size: 11.5px;
+      color: var(--faint);
+      text-align: center;
+    }
+
+    /* ─── SOCIAL PROOF BAR ─── */
+    .proof-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
       color: var(--muted);
+      font-weight: 500;
+    }
+
+    .proof-item svg { opacity: 0.4; }
+
+    .proof-count {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .proof-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+    }
+
+    /* ─── SECTIONS PREVIEW ─── */
+    .preview-section {
+      padding: 80px 24px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: var(--faint);
+    }
+
+    .preview-header {
+      margin-bottom: 48px;
+    }
+
+    .preview-header h2 {
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .preview-header p {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    /* ─── SECTION CARDS GRID ─── */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .section-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow:
+        0 2px 0 0 #d0d0d0,
+        0 4px 14px rgba(0,0,0,0.08),
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.6),
+        inset -1px 0 0 rgba(0,0,0,0.03),
+        inset 0 -1px 0 rgba(0,0,0,0.04);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      cursor: default;
+    }
+
+    .section-card:hover {
+      border-color: #bbb;
+      box-shadow:
+        0 4px 0 0 #c4c4c4,
+        0 12px 28px rgba(0,0,0,0.11),
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.7),
+        inset -1px 0 0 rgba(0,0,0,0.03),
+        inset 0 -1px 0 rgba(0,0,0,0.05);
+      transform: translateY(-3px);
+    }
+
+    /* Wireframe area */
+    .sc-wireframe {
+      height: 160px;
+      background: linear-gradient(180deg, #f6f6f6 0%, #fafafa 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        inset 0 2px 6px rgba(0,0,0,0.06),
+        inset 0 1px 2px rgba(0,0,0,0.04),
+        inset 0 -1px 0 rgba(255,255,255,0.8);
+    }
+
+    /* Skeleton line helpers */
+    .sk {
+      border-radius: 4px;
+      background: #ebebeb;
+      flex-shrink: 0;
+    }
+    .sk-dark { background: #d4d4d4; }
+    .sk-darker { background: #bfbfbf; }
+    .sk-pill { border-radius: 100px; }
+    .sk-black { background: #1a1a1a; border-radius: 7px; }
+    .sk-outline { background: transparent; border: 1.5px solid #d4d4d4; border-radius: 7px; }
+
+    /* Hero wireframe */
+    .wf-hero { justify-content: center; align-items: center; gap: 8px; }
+    .wf-hero .badge-row { display: flex; gap: 6px; justify-content: center; }
+    .wf-hero .title-block { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+    .wf-hero .cta-row { display: flex; gap: 6px; margin-top: 4px; }
+
+    /* Features wireframe */
+    .wf-features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+    .wf-feature-item { display: flex; flex-direction: column; gap: 4px; padding: 8px; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+
+    /* Demo wireframe */
+    .wf-demo-main { background: #ebebeb; border-radius: 8px; flex: 1; display: flex; align-items: center; justify-content: center; }
+    .wf-demo-thumbs { display: flex; gap: 5px; }
+
+    /* Pricing wireframe */
+    .wf-pricing-cards { display: flex; gap: 8px; margin-top: 4px; }
+    .wf-price-card { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 8px; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+    .wf-price-card.featured { background: #1a1a1a; border-color: #1a1a1a; }
+    .wf-price-card.featured .sk { background: rgba(255,255,255,0.18); }
+    .wf-price-card.featured .sk-dark { background: rgba(255,255,255,0.3); }
+    .wf-price-card.featured .sk-btn { background: rgba(255,255,255,0.9); }
+
+    /* Testimonials wireframe */
+    .wf-testimonials { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .wf-tweet { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .wf-tweet-top { display: flex; align-items: center; gap: 5px; }
+
+    /* Changelog wireframe */
+    .wf-changelog { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .wf-log-item { display: flex; gap: 8px; align-items: flex-start; }
+    .wf-log-dot { width: 8px; height: 8px; border-radius: 50%; background: #1a1a1a; flex-shrink: 0; margin-top: 3px; }
+    .wf-log-content { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+
+    /* Section card meta */
+    .sc-meta {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sc-meta-left { display: flex; flex-direction: column; gap: 2px; }
+    .sc-name { font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: -0.2px; }
+    .sc-desc { font-size: 11.5px; color: var(--muted); }
+
+    .sc-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--faint);
+      letter-spacing: 0.5px;
+    }
+
+    /* Progress indicator */
+    .progress-bar-wrap {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .progress-info { flex: 1; }
+    .progress-info-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .progress-label { font-size: 13px; font-weight: 600; color: var(--text); }
+    .progress-pct { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .progress-track { height: 5px; background: #ececec; border-radius: 100px; overflow: hidden; }
+    .progress-fill {
+      height: 100%;
+      width: 3%;
+      background: linear-gradient(90deg, #383838, #1a1a1a);
+      border-radius: 100px;
+    }
+    .progress-note { font-size: 11.5px; color: var(--faint); margin-top: 6px; }
+
+    .progress-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .progress-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; animation: pulse 1.5s ease-in-out infinite; }
+
+    /* ─── FEATURES SECTION ─── */
+    .features-section {
+      padding: 80px 24px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .features-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 40px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background 0.15s, box-shadow 0.15s;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        inset 1px 0 0 rgba(255,255,255,0.5),
+        inset 0 -1px 0 rgba(0,0,0,0.03);
+    }
+
+    .feature-card:hover {
+      background: var(--bg);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        inset 1px 0 0 rgba(255,255,255,0.6),
+        inset 0 -1px 0 rgba(0,0,0,0.04);
+    }
+
+    .feature-icon {
+      width: 34px; height: 34px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .feature-icon svg { width: 16px; height: 16px; opacity: 0.7; }
+
+    .feature-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+
+    .feature-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ─── WHATS INCLUDED ─── */
+    .included-section {
+      padding: 80px 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .included-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .included-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .included-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+
+    .included-item:last-child { border-bottom: none; }
+
+    .included-check {
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin-top: 1px;
     }
 
-    .profile-tag {
+    .included-check svg { width: 10px; height: 10px; color: #15803d; }
+
+    .included-item-text { font-size: 13.5px; color: var(--text); line-height: 1.5; }
+    .included-item-text span { font-size: 12px; color: var(--muted); display: block; margin-top: 1px; }
+
+    .included-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow:
+        0 2px 0 0 #c8c8c8,
+        0 6px 20px rgba(0,0,0,0.09),
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.7),
+        inset -1px 0 0 rgba(0,0,0,0.03),
+        inset 0 -2px 0 rgba(0,0,0,0.04);
+    }
+
+    .included-card-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .included-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .included-price {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -2px;
+      color: var(--text);
+    }
+
+    .included-price-orig {
+      font-size: 16px;
+      color: var(--faint);
+      text-decoration: line-through;
+      font-weight: 500;
+    }
+
+    .included-price-badge {
+      display: inline-flex;
+      padding: 3px 9px;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 100px;
+      margin-left: 4px;
+    }
+
+    .included-price-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .included-card-cta {
+      width: 100%;
+      padding: 13px 20px;
+      background: linear-gradient(180deg, #383838 0%, #181818 100%);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+      border: 1px solid #1a1a1a;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 0 #1a1a1a, 0 3px 8px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.11);
+      transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+    }
+
+    .included-card-cta:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 3px 0 0 #1a1a1a, 0 5px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.11);
+    }
+
+    .included-card-cta:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 #0a0a0a, inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .included-card-guarantee {
+      font-size: 11.5px;
+      color: var(--faint);
+      text-align: center;
+    }
+
+    /* ─── ABOUT SECTION ─── */
+    .about-section {
+      padding: 80px 24px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .about-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow:
+        0 3px 0 0 #d4d4d4,
+        0 6px 16px rgba(0,0,0,0.07),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    .about-avatar-wrap { position: relative; flex-shrink: 0; }
+
+    .about-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1.5px #d8d8d8, 0 2px 6px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .about-avatar-status {
+      position: absolute;
+      bottom: 1px; right: 1px;
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #fff;
+    }
+
+    .about-name { font-size: 14px; font-weight: 600; letter-spacing: -0.3px; }
+    .about-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .about-tag {
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -131,355 +1027,1367 @@
       margin-top: 5px;
     }
 
-    .profile-tag svg { width: 10px; height: 10px; opacity: 0.6; }
-
-    /* ── Divider ── */
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin-bottom: 16px;
+    .about-text h3 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      line-height: 1.25;
+      margin-bottom: 12px;
     }
 
-    /* ── Main copy ── */
-    h1 {
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.6px;
-      line-height: 1.3;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .tagline {
-      font-size: 13.5px;
+    .about-text p {
+      font-size: 14px;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.7;
+      margin-bottom: 10px;
     }
 
-    /* ── Status pill ── */
-    .pill {
+    .about-x-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #f4f4f4;
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      padding: 3px 10px;
-      font-size: 11.5px;
-      font-weight: 500;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a1a !important;
+      text-decoration: none;
+      padding: 9px 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #ebebeb 100%);
+      border: 1.5px solid #d0d0d0;
+      border-radius: 9px;
+      box-shadow: 0 2px 0 0 #c0c0c0, inset 0 1px 0 #fff;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+      margin-top: 8px;
+    }
+
+    .about-x-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 0 #c0c0c0, inset 0 1px 0 #fff;
+    }
+
+    .about-x-link:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 0 #c0c0c0, inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+
+    html.dark .about-x-link {
+      color: #1a1a1a !important;
+      background: linear-gradient(180deg, #efefef 0%, #d8d8d8 100%);
+      border: 1.5px solid #aaa;
+      box-shadow: 0 2px 0 0 #888, inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    html.dark .about-x-link:hover,
+    html.dark .about-x-link:hover:not(:active) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 0 #888, inset 0 1px 0 rgba(255,255,255,0.9) !important;
+      background: linear-gradient(180deg, #f5f5f5 0%, #dcdcdc 100%);
+    }
+
+    html.dark .about-x-link:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 0 #888, inset 0 1px 0 rgba(255,255,255,0.5) !important;
+    }
+
+    /* ─── FAQ ─── */
+    .faq-section {
+      padding: 80px 24px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .faq-list { margin-top: 40px; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--text);
-      margin-top: 12px;
-      margin-bottom: 16px;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      gap: 16px;
     }
 
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: pulse 2s ease-in-out infinite;
+    .faq-q svg { flex-shrink: 0; transition: transform 0.2s ease; opacity: 0.4; }
+    .faq-item.open .faq-q svg { transform: rotate(45deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.5; transform: scale(0.85); }
+    .faq-item.open .faq-a { max-height: 200px; }
+
+    .faq-a p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      padding-bottom: 18px;
     }
 
-    /* ── Waitlist form ── */
-    .waitlist-form {
+    /* ─── FINAL CTA ─── */
+    .final-cta {
+      padding: 80px 24px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .final-cta-inner {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 700;
+      letter-spacing: -1.8px;
+      line-height: 1.0;
+      margin-bottom: 12px;
+    }
+
+    .final-cta p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .final-form {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 0;
+      gap: 10px;
     }
 
-    .waitlist-form label {
-      position: absolute;
-      width: 1px; height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-
-    .waitlist-form input[type="email"] {
+    .final-form input[type="email"] {
       width: 100%;
-      padding: 11px 14px;
+      padding: 13px 16px;
       font-family: 'Inter', sans-serif;
       font-size: 13.5px;
       color: var(--text);
-      background: #f5f5f5;
+      background: #f0f0f0;
       border: 1.5px solid #c8c8c8;
-      border-radius: 8px;
+      border-top-color: #b8b8b8;
+      border-radius: 10px;
       outline: none;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.07);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow:
+        inset 0 3px 6px rgba(0,0,0,0.09),
+        inset 0 1px 2px rgba(0,0,0,0.07),
+        0 1px 0 rgba(255,255,255,0.9);
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
 
-    .waitlist-form input[type="email"]::placeholder { color: #bbb; }
+    .final-form input[type="email"]::placeholder { color: #aaa; }
 
-    .waitlist-form input[type="email"]:focus {
-      background: #fff;
+    .final-form input[type="email"]:focus {
+      background: #f7f7f7;
       border-color: #1a1a1a;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05), 0 0 0 3px rgba(0,0,0,0.07);
+      border-top-color: #111;
+      box-shadow:
+        inset 0 3px 6px rgba(0,0,0,0.08),
+        inset 0 1px 2px rgba(0,0,0,0.05),
+        0 0 0 3px rgba(0,0,0,0.07),
+        0 1px 0 rgba(255,255,255,0.9);
     }
 
-    /* ── Button group — form submit + X stacked tight ── */
-    .button-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;  /* the only spacing between the two buttons */
-      margin-top: 6px;
-    }
-
-    /* Primary — 3D dark button */
-    .waitlist-form button[type="submit"] {
+    .final-form button {
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 18px;
+      padding: 13px 20px;
       background: linear-gradient(180deg, #383838 0%, #181818 100%);
       color: #fff;
       font-family: 'Inter', sans-serif;
       font-size: 13.5px;
       font-weight: 600;
-      letter-spacing: -0.1px;
-      border: 1px solid #0a0a0a;
-      border-radius: 8px;
+      border: 1px solid #1a1a1a;
+      border-radius: 10px;
       cursor: pointer;
-      box-shadow:
-        0 3px 0 0 #0a0a0a,
-        0 4px 10px rgba(0, 0, 0, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.13);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      box-shadow: 0 2px 0 0 #1a1a1a, 0 3px 8px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.11);
+      transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
     }
 
-    .waitlist-form button[type="submit"]:hover {
-      filter: brightness(1.12);
+    .final-form button:hover {
+      filter: brightness(1.1);
       transform: translateY(-2px);
-      box-shadow:
-        0 5px 0 0 #0a0a0a,
-        0 8px 18px rgba(0, 0, 0, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.13);
+      box-shadow: 0 3px 0 0 #1a1a1a, 0 5px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.11);
     }
 
-    .waitlist-form button[type="submit"]:active {
+    .final-form button:active {
       transform: translateY(2px);
-      box-shadow:
-        0 1px 0 0 #0a0a0a,
-        0 2px 4px rgba(0, 0, 0, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 1px 0 0 #0a0a0a, inset 0 1px 0 rgba(255,255,255,0.08);
     }
 
-    /* ── X button — 3D light button ── */
-    .cta {
-      display: flex;
+    .final-form-success {
+      display: none;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-      width: 100%;
-      padding: 10px 20px;
-      background: linear-gradient(180deg, #ffffff 0%, #e8e8e8 100%);
-      color: #1a1a1a;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
+      padding: 13px 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: #15803d;
       font-weight: 500;
-      letter-spacing: -0.1px;
-      border: 1.5px solid #c8c8c8;
-      border-radius: 8px;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow:
-        0 3px 0 0 #c0c0c0,
-        0 4px 8px rgba(0, 0, 0, 0.1),
-        inset 0 1px 0 #fff;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
     }
 
-    .cta:hover {
-      filter: brightness(0.97);
-      transform: translateY(-2px);
-      box-shadow:
-        0 5px 0 0 #c0c0c0,
-        0 8px 14px rgba(0, 0, 0, 0.12),
-        inset 0 1px 0 #fff;
-    }
-
-    .cta:active {
-      transform: translateY(2px);
-      box-shadow:
-        0 1px 0 0 #c0c0c0,
-        0 2px 3px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 #fff;
-    }
-
-    .cta svg { flex-shrink: 0; }
-
-    /* ── Microcopy — moved below both buttons ── */
-    .form-microcopy {
+    .final-microcopy {
       font-size: 11.5px;
       color: var(--faint);
-      line-height: 1.5;
-      text-align: center;
-      margin-top: 8px;
     }
 
-    /* ── Details block ── */
-    .details {
-      margin-top: 16px;
-      padding-top: 14px;
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 20px 32px;
       border-top: 1px solid var(--border);
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .detail-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
+    .footer-logo {
       font-size: 13px;
-      color: var(--muted);
-      opacity: 0;
-      transform: translateY(8px);
+      font-weight: 600;
+      letter-spacing: -0.4px;
+      color: var(--text);
+      text-decoration: none;
     }
 
-    .detail-row:nth-child(1) { animation: fadeUp 0.4s 0.4s forwards; }
-    .detail-row:nth-child(2) { animation: fadeUp 0.4s 0.55s forwards; }
-    .detail-row:nth-child(3) { animation: fadeUp 0.4s 0.7s forwards; }
-
-    .detail-icon {
-      width: 15px;
-      height: 15px;
-      margin-top: 2px;
-      flex-shrink: 0;
-      opacity: 0.45;
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
     }
 
-    /* ── Footer ── */
-    footer {
-      padding: 14px 24px;
-      text-align: center;
+    .footer-link {
+      font-size: 12px;
+      color: var(--faint);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-link:hover { color: var(--muted); }
+
+    .footer-copy {
       font-size: 11px;
       color: var(--faint);
-      letter-spacing: 0.1px;
     }
 
-    footer span { margin: 0 6px; }
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 720px) {
+      .nav-tagline { display: none; }
+      .nav-links { display: none; }
+      .hero { padding: 90px 20px 60px; }
+      .hero h1 { letter-spacing: -1px; }
+      .hero h1 br { display: none; }
+      .hero h1 span { white-space: normal !important; }
+      .sections-grid { grid-template-columns: 1fr 1fr; }
+      .included-grid { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; gap: 36px; }
+      .features-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .progress-bar-wrap { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+
+    @media (max-width: 500px) {
+      .sections-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
-<main>
-  <div class="container">
-
-    <!-- Profile card -->
-    <div class="profile-card">
-      <div class="avatar-wrap">
-        <div class="avatar">
-          <img src="/ChatGPT Image Feb 4, 2026, 02_42_56 PM.png" alt="David's photo">
-        </div>
-        <span class="avatar-status"></span>
+  <!-- NAV -->
+  <nav>
+    <div class="nav-progress" id="nav-progress"></div>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="#" class="nav-logo">
+          <span class="nav-logo-dot"></span>
+          okoyeframer
+        </a>
+        <span class="nav-tagline">Framer Template · Plugin Creators</span>
       </div>
-      <div class="profile-info">
-        <div class="profile-name">David | Framer Templates</div>
-        <div class="profile-meta">17 y/o CS major · building in public</div>
-        <div class="profile-tag">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.91-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-          @okoyeframer
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#preview" class="nav-link">Sections</a>
+          <a href="#pricing" class="nav-link">Pricing</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+        </div>
+        <div class="nav-cta-wrap" style="border-left:1px solid var(--border); display:flex; align-items:center; padding: 0 16px; gap: 10px;">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+          <a href="#waitlist" class="nav-cta">Get Early Access →</a>
         </div>
       </div>
     </div>
+  </nav>
 
-    <div class="divider"></div>
+  <!-- HERO -->
+  <section class="hero" id="waitlist">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Currently validating — get in early
+    </div>
 
-    <!-- Headline -->
-    <h1>Building premium Framer templates — in public.</h1>
-    <p class="tagline">
-      Documenting the entire journey from $0 → $3k/mo.<br>
-      First template + waitlist drops in under 7 days.
+    <h1><span style="white-space:nowrap">The <em>perfect showcase page</em> for</span><br>your Framer plugin.</h1>
+
+    <p class="hero-sub">
+      A premium Framer template built exclusively for plugin creators. Convert visitors into installs with a page that looks like a product — not a side project.
     </p>
 
-    <!-- Status pill -->
-    <div class="pill">
-      <span class="dot"></span>
-      Active — Day 1 of the build
+    <form class="hero-form" id="hero-form">
+      <label for="hero-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email</label>
+      <input type="email" id="hero-email" placeholder="your@email.com" required autocomplete="email" />
+      <button type="submit" id="hero-btn">Join the Waitlist — Get Founding Price</button>
+      <div class="hero-form-success" id="hero-success">
+        ✓ &nbsp;You're on the list! I'll be in touch before launch.
+      </div>
+      <p class="hero-microcopy" id="hero-micro">Free to join · No spam, ever · Founding discount included</p>
+    </form>
+  </section>
+
+  <!-- PROOF BAR -->
+  <div class="proof-bar">
+    <div class="proof-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      <span class="proof-count">140+</span> waitlist members
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+      </svg>
+      Built for Framer plugin creators
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+      Live in &lt;30 minutes
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      One-time payment
+    </div>
+  </div>
+
+  <!-- SECTIONS PREVIEW -->
+  <section class="preview-section" id="preview">
+    <div class="reveal preview-header">
+      <div class="section-label">What's inside</div>
+      <h2>Six sections. Every one earns its place.</h2>
+      <p>Each section is purpose-built to move a visitor one step closer to installing your plugin. Nothing generic, nothing wasted.</p>
     </div>
 
-    <!-- Form + both buttons in one block -->
-    <form
-      class="waitlist-form"
-      action="https://formsubmit.co/3f6d848d52cff94bd7c7172823ade84b"
-      method="POST"
-    >
-      <input type="hidden" name="_subject"      value="New Waitlist Signup – okoyeframer">
-      <input type="hidden" name="_next"         value="http://127.0.0.1:5500//thanks.html">
-      <input type="hidden" name="_captcha"      value="false">
-      <input type="hidden" name="_autoresponse" value="Thanks for joining the okoyeframer waitlist! You're first in line for the plugin showcase template. I'll ping you as soon as it's live. — David">
+    <div class="sections-grid reveal">
 
-      <label for="waitlist-email">Email address</label>
+      <!-- 01 Hero -->
+      <div class="section-card">
+        <div class="sc-wireframe wf-hero">
+          <div class="badge-row">
+            <div class="sk sk-pill sk-dark" style="width:52px;height:14px;"></div>
+            <div class="sk sk-pill" style="width:36px;height:14px;"></div>
+          </div>
+          <div class="title-block">
+            <div class="sk sk-dark" style="width:130px;height:10px;"></div>
+            <div class="sk sk-dark" style="width:100px;height:10px;"></div>
+            <div class="sk" style="width:160px;height:7px;margin-top:2px;"></div>
+            <div class="sk" style="width:140px;height:7px;"></div>
+          </div>
+          <div class="cta-row">
+            <div class="sk sk-black" style="width:90px;height:28px;"></div>
+            <div class="sk sk-outline" style="width:64px;height:28px;"></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:2px;justify-content:center;">
+            <div class="sk" style="width:40px;height:6px;"></div>
+            <div class="sk" style="width:40px;height:6px;"></div>
+            <div class="sk" style="width:40px;height:6px;"></div>
+          </div>
+        </div>
+        <div class="sc-meta">
+          <div class="sc-meta-left">
+            <span class="sc-name">Hero</span>
+            <span class="sc-desc">Name, value prop, install CTA</span>
+          </div>
+          <span class="sc-num">01</span>
+        </div>
+      </div>
 
-      <input
-        type="email"
-        id="waitlist-email"
-        name="email"
-        placeholder="your@email.com"
-        required
-        autocomplete="email"
-      />
+      <!-- 02 Demo -->
+      <div class="section-card">
+        <div class="sc-wireframe" style="flex-direction:column;gap:7px;">
+          <div class="sk sk-dark" style="width:80px;height:8px;"></div>
+          <div class="sk" style="width:120px;height:7px;"></div>
+          <div class="wf-demo-main" style="height:78px;margin-top:2px;">
+            <div class="sk-darker" style="width:40px;height:24px;border-radius:5px;background:#d4d4d4;"></div>
+          </div>
+          <div class="wf-demo-thumbs">
+            <div class="sk" style="flex:1;height:30px;border-radius:6px;"></div>
+            <div class="sk" style="flex:1;height:30px;border-radius:6px;"></div>
+            <div class="sk" style="flex:1;height:30px;border-radius:6px;"></div>
+          </div>
+        </div>
+        <div class="sc-meta">
+          <div class="sc-meta-left">
+            <span class="sc-name">Demo Gallery</span>
+            <span class="sc-desc">Screenshots or video embed</span>
+          </div>
+          <span class="sc-num">02</span>
+        </div>
+      </div>
 
-      <!-- Both buttons sit directly next to each other in one group -->
-      <div class="button-group">
-        <button type="submit">Join Waitlist – Get Early Access</button>
-        <a href="https://x.com/okoyeframer" target="_blank" class="cta">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+      <!-- 03 Features -->
+      <div class="section-card">
+        <div class="sc-wireframe" style="flex-direction:column;gap:6px;">
+          <div class="sk sk-dark" style="width:70px;height:8px;"></div>
+          <div class="sk" style="width:110px;height:7px;"></div>
+          <div class="wf-features-grid">
+            <div class="wf-feature-item">
+              <div class="sk sk-darker" style="width:16px;height:16px;border-radius:4px;"></div>
+              <div class="sk sk-dark" style="width:100%;height:6px;"></div>
+              <div class="sk" style="width:80%;height:5px;"></div>
+              <div class="sk" style="width:60%;height:5px;"></div>
+            </div>
+            <div class="wf-feature-item">
+              <div class="sk sk-darker" style="width:16px;height:16px;border-radius:4px;"></div>
+              <div class="sk sk-dark" style="width:100%;height:6px;"></div>
+              <div class="sk" style="width:80%;height:5px;"></div>
+              <div class="sk" style="width:60%;height:5px;"></div>
+            </div>
+            <div class="wf-feature-item">
+              <div class="sk sk-darker" style="width:16px;height:16px;border-radius:4px;"></div>
+              <div class="sk sk-dark" style="width:100%;height:6px;"></div>
+              <div class="sk" style="width:80%;height:5px;"></div>
+              <div class="sk" style="width:60%;height:5px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-meta">
+          <div class="sc-meta-left">
+            <span class="sc-name">Feature Grid</span>
+            <span class="sc-desc">Icon + title + description</span>
+          </div>
+          <span class="sc-num">03</span>
+        </div>
+      </div>
+
+      <!-- 04 Pricing -->
+      <div class="section-card">
+        <div class="sc-wireframe" style="flex-direction:column;gap:6px;">
+          <div class="sk sk-dark" style="width:60px;height:8px;"></div>
+          <div class="sk" style="width:100px;height:7px;"></div>
+          <div class="wf-pricing-cards">
+            <div class="wf-price-card">
+              <div class="sk sk-dark" style="width:80%;height:6px;"></div>
+              <div class="sk sk-darker" style="width:50%;height:14px;margin:2px 0;"></div>
+              <div class="sk" style="width:100%;height:5px;"></div>
+              <div class="sk" style="width:90%;height:5px;"></div>
+              <div class="sk" style="width:80%;height:5px;"></div>
+              <div class="sk sk-dark" style="width:100%;height:20px;margin-top:4px;border-radius:6px;"></div>
+            </div>
+            <div class="wf-price-card featured">
+              <div class="sk sk-dark" style="width:80%;height:6px;"></div>
+              <div class="sk sk-darker" style="width:50%;height:14px;margin:2px 0;"></div>
+              <div class="sk" style="width:100%;height:5px;"></div>
+              <div class="sk" style="width:90%;height:5px;"></div>
+              <div class="sk" style="width:80%;height:5px;"></div>
+              <div class="sk-btn sk" style="width:100%;height:20px;margin-top:4px;border-radius:6px;background:rgba(255,255,255,0.85);"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-meta">
+          <div class="sc-meta-left">
+            <span class="sc-name">Pricing Table</span>
+            <span class="sc-desc">Free vs Pro with feature rows</span>
+          </div>
+          <span class="sc-num">04</span>
+        </div>
+      </div>
+
+      <!-- 05 Testimonials -->
+      <div class="section-card">
+        <div class="sc-wireframe" style="flex-direction:column;gap:6px;">
+          <div class="sk sk-dark" style="width:80px;height:8px;"></div>
+          <div class="wf-testimonials">
+            <div class="wf-tweet">
+              <div class="wf-tweet-top">
+                <div class="sk sk-darker" style="width:20px;height:20px;border-radius:50%;"></div>
+                <div style="display:flex;flex-direction:column;gap:3px;flex:1;">
+                  <div class="sk sk-dark" style="width:70px;height:5px;"></div>
+                  <div class="sk" style="width:50px;height:5px;"></div>
+                </div>
+              </div>
+              <div class="sk" style="width:100%;height:5px;"></div>
+              <div class="sk" style="width:85%;height:5px;"></div>
+            </div>
+            <div class="wf-tweet">
+              <div class="wf-tweet-top">
+                <div class="sk sk-darker" style="width:20px;height:20px;border-radius:50%;"></div>
+                <div style="display:flex;flex-direction:column;gap:3px;flex:1;">
+                  <div class="sk sk-dark" style="width:70px;height:5px;"></div>
+                  <div class="sk" style="width:50px;height:5px;"></div>
+                </div>
+              </div>
+              <div class="sk" style="width:100%;height:5px;"></div>
+              <div class="sk" style="width:75%;height:5px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-meta">
+          <div class="sc-meta-left">
+            <span class="sc-name">Testimonials</span>
+            <span class="sc-desc">Twitter-card style social proof</span>
+          </div>
+          <span class="sc-num">05</span>
+        </div>
+      </div>
+
+      <!-- 06 Changelog -->
+      <div class="section-card">
+        <div class="sc-wireframe" style="flex-direction:column;gap:7px;">
+          <div class="sk sk-dark" style="width:70px;height:8px;"></div>
+          <div class="sk" style="width:100px;height:7px;"></div>
+          <div class="wf-changelog">
+            <div class="wf-log-item">
+              <div class="wf-log-dot"></div>
+              <div class="wf-log-content">
+                <div class="sk sk-pill sk-dark" style="width:44px;height:11px;"></div>
+                <div class="sk sk-dark" style="width:90px;height:6px;"></div>
+                <div class="sk" style="width:120px;height:5px;"></div>
+                <div class="sk" style="width:100px;height:5px;"></div>
+              </div>
+            </div>
+            <div class="wf-log-item">
+              <div class="wf-log-dot" style="background:#d4d4d4;"></div>
+              <div class="wf-log-content">
+                <div class="sk sk-pill" style="width:44px;height:11px;"></div>
+                <div class="sk sk-dark" style="width:80px;height:6px;"></div>
+                <div class="sk" style="width:110px;height:5px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-meta">
+          <div class="sc-meta-left">
+            <span class="sc-name">Changelog</span>
+            <span class="sc-desc">Version history, builds trust</span>
+          </div>
+          <span class="sc-num">06</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Build progress bar -->
+    <div class="progress-bar-wrap reveal" id="progress-wrap">
+      <div class="progress-info">
+        <div class="progress-info-top">
+          <span class="progress-label">Template build progress</span>
+          <span class="progress-pct">Day 1</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-note">Just started — validating the idea before building. Full preview coming soon.</div>
+      </div>
+      <div class="progress-badge">
+        <span class="dot"></span>
+        Building in public
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="features-inner">
+      <div class="reveal">
+        <div class="section-label">What's inside</div>
+        <h2 style="font-size:clamp(22px,3.5vw,30px);font-weight:700;letter-spacing:-1px;line-height:1.2;margin-bottom:10px;">Everything a plugin showcase needs.</h2>
+        <p style="font-size:14.5px;color:var(--muted);max-width:480px;">Pre-built sections, editable in Framer. Launch your professional plugin page in under 30 minutes.</p>
+      </div>
+      <div class="features-grid reveal">
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <div class="feature-title">Hero section</div>
+          <div class="feature-desc">Name, one-liner, install CTA, and star rating — the first 3 seconds that make or break a conversion.</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+            </svg>
+          </div>
+          <div class="feature-title">Demo embed</div>
+          <div class="feature-desc">A screenshot gallery or video embed block. Show exactly what your plugin does before they click install.</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <div class="feature-title">Feature grid</div>
+          <div class="feature-desc">Icon + title + description cards. Scannable, credible, and designed to handle 4–8 features cleanly.</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div class="feature-title">Pricing table</div>
+          <div class="feature-desc">Free vs Pro card layout with feature comparison rows. Built-in "most popular" badge. One-time or subscription ready.</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="feature-title">Testimonials</div>
+          <div class="feature-desc">Twitter-card style quotes with avatar, name, handle. Real social proof in a format users trust instantly.</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div class="feature-title">Changelog</div>
+          <div class="feature-desc">A clean version history section. Shows users you ship regularly and builds long-term trust in your plugin.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S INCLUDED + PRICING -->
+  <section class="included-section" id="pricing">
+    <div class="reveal">
+      <div class="section-label">Pricing</div>
+      <h2 style="font-size:clamp(22px,3.5vw,30px);font-weight:700;letter-spacing:-1px;line-height:1.2;margin-bottom:10px;">One template, unlimited plugins.</h2>
+      <p style="font-size:14.5px;color:var(--muted);max-width:480px;">Buy once, use it for every plugin you ever ship. No subscriptions.</p>
+    </div>
+
+    <div class="included-grid reveal">
+
+      <div class="included-list">
+
+        <div class="included-item">
+          <div class="included-check">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="2 6 5 9 10 3"/>
+            </svg>
+          </div>
+          <div class="included-item-text">
+            Full Framer template source
+            <span>Edit every section directly in Framer — no code required.</span>
+          </div>
+        </div>
+
+        <div class="included-item">
+          <div class="included-check">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="2 6 5 9 10 3"/>
+            </svg>
+          </div>
+          <div class="included-item-text">
+            6 pre-built sections
+            <span>Hero, features, demo, pricing, testimonials, changelog.</span>
+          </div>
+        </div>
+
+        <div class="included-item">
+          <div class="included-check">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="2 6 5 9 10 3"/>
+            </svg>
+          </div>
+          <div class="included-item-text">
+            Mobile-responsive out of the box
+            <span>Looks perfect on any screen, no tweaking needed.</span>
+          </div>
+        </div>
+
+        <div class="included-item">
+          <div class="included-check">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="2 6 5 9 10 3"/>
+            </svg>
+          </div>
+          <div class="included-item-text">
+            Lifetime updates
+            <span>Every future improvement, free. Forever.</span>
+          </div>
+        </div>
+
+        <div class="included-item">
+          <div class="included-check">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="2 6 5 9 10 3"/>
+            </svg>
+          </div>
+          <div class="included-item-text">
+            Setup walkthrough
+            <span>A short video showing you exactly how to customise it.</span>
+          </div>
+        </div>
+
+        <div class="included-item">
+          <div class="included-check">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="2 6 5 9 10 3"/>
+            </svg>
+          </div>
+          <div class="included-item-text">
+            Use on unlimited plugins
+            <span>One purchase, every plugin you ship now and in the future.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="included-card">
+        <div class="included-card-label">Founding member price</div>
+        <div>
+          <div class="included-price-row">
+            <div class="included-price">$19</div>
+            <div class="included-price-orig">$35</div>
+            <span class="included-price-badge">-46%</span>
+          </div>
+          <div class="included-price-note">One-time · No subscription · Unlimited use</div>
+        </div>
+        <form id="card-form" style="display:flex;flex-direction:column;gap:8px;">
+          <input type="email" id="card-email" placeholder="your@email.com" required autocomplete="email"
+            style="width:100%;padding:11px 14px;font-family:'Inter',sans-serif;font-size:13.5px;color:var(--text);background:#f0f0f0;border:1.5px solid #c8c8c8;border-top-color:#b8b8b8;border-radius:9px;outline:none;box-shadow:inset 0 3px 6px rgba(0,0,0,0.09),inset 0 1px 2px rgba(0,0,0,0.07),0 1px 0 rgba(255,255,255,0.9);transition:border-color 0.15s,background 0.15s,box-shadow 0.15s;" />
+          <button type="submit" class="included-card-cta" id="card-btn">Lock In Founding Price →</button>
+          <div id="card-success" style="display:none;align-items:center;gap:8px;padding:11px 14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;font-size:13px;color:#15803d;font-weight:500;">
+            ✓ &nbsp;Saved your spot! You'll hear from me before launch.
+          </div>
+        </form>
+        <div class="included-card-guarantee">No charge today · Pay only at launch</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section">
+    <div class="about-inner">
+
+      <div class="reveal">
+        <div class="about-profile">
+          <div class="about-avatar-wrap">
+            <div class="about-avatar">D</div>
+            <span class="about-avatar-status"></span>
+          </div>
+          <div>
+            <div class="about-name">David | Framer Templates</div>
+            <div class="about-meta">17 y/o CS major · building in public</div>
+            <div class="about-tag">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.91-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              @okoyeframer
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px 16px;flex:1;min-width:100px;">
+            <div style="font-size:20px;font-weight:700;letter-spacing:-0.8px;">$0</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Current MRR</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px 16px;flex:1;min-width:100px;">
+            <div style="font-size:20px;font-weight:700;letter-spacing:-0.8px;">$3k</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Target MRR</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px 16px;flex:1;min-width:100px;">
+            <div style="font-size:20px;font-weight:700;letter-spacing:-0.8px;">Day 1</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Of the build</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <h3>I'm building this completely in public.</h3>
+        <p>I'm David — a 17-year-old CS student documenting the entire journey from $0 to $3k/month selling Framer templates. No filters, no BS.</p>
+        <p>This plugin showcase template is my first product. I'm building it because I couldn't find anything purpose-built for Framer plugin creators — so I'm making it myself.</p>
+        <p>Follow along on X for daily build updates, real revenue numbers, and everything I'm learning along the way.</p>
+        <a href="https://x.com/okoyeframer" target="_blank" class="about-x-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.91-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
           </svg>
-          Follow the journey on X
+          Follow @okoyeframer on X
         </a>
       </div>
 
-      <!-- Microcopy sits calmly below both buttons -->
-      <p class="form-microcopy">
-        No spam, ever — just a ping when the first template drops.
-      </p>
-    </form>
+    </div>
+  </section>
 
-    <!-- Detail rows -->
-    <div class="details">
-      <div class="detail-row">
-        <svg class="detail-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="2" y="3" width="12" height="10" rx="1.5"/>
-          <path d="M5 3V2M11 3V2M2 7h12"/>
-        </svg>
-        Premium Framer templates for plugin creators
-      </div>
-      <div class="detail-row">
-        <svg class="detail-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="8" cy="8" r="5.5"/>
-          <path d="M8 5.5V8l2 1.5"/>
-        </svg>
-        First template dropping in &lt;7 days
-      </div>
-      <div class="detail-row">
-        <svg class="detail-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M2 12 L6 8 L9 11 L13 6 L14 7"/>
-          <path d="M12 4h2v2"/>
-        </svg>
-        Journey: $0 → $3,000/mo documented publicly
-      </div>
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="reveal">
+      <div class="section-label">FAQ</div>
+      <h2 style="font-size:clamp(22px,3.5vw,30px);font-weight:700;letter-spacing:-1px;line-height:1.2;">Questions answered.</h2>
     </div>
 
-  </div>
-</main>
+    <div class="faq-list reveal">
 
-<footer>
-  Built in Framer
-  <span>·</span>
-  Day 1 of the build
-</footer>
+      <div class="faq-item">
+        <button class="faq-q">
+          Do I need to know how to code?
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <div class="faq-a"><p>Not at all. Everything is editable inside Framer's visual editor. You just swap out text, images, and links. I'll include a video walkthrough so setup takes under 30 minutes.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Can I use it for multiple plugins?
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <div class="faq-a"><p>Yes. It's a one-time purchase and you can duplicate it for as many plugins as you want. Ship 10 plugins? Use it 10 times — no extra charge, ever.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          When does it launch?
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <div class="faq-a"><p>No date set yet — I'm validating the idea first before building it out fully. Waitlist members will hear first and get the founding price whenever it does launch. That's the whole point of joining now.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          What if I don't like it?
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <div class="faq-a"><p>I'll offer a no-questions-asked refund if you're not happy. I want this to be genuinely useful — if it isn't, you shouldn't pay for it.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Do I need a paid Framer plan?
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <div class="faq-a"><p>To publish publicly with a custom domain, yes — you'll need Framer's basic plan ($5/mo). The template itself works on any plan. Framer's free plan lets you preview and edit everything.</p></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" id="final-cta">
+    <div class="final-cta-inner reveal">
+      <div class="hero-badge" style="opacity:1;animation:none;margin-bottom:20px;">
+        <span class="dot"></span>
+        Currently validating — get in early
+      </div>
+      <h2>Your plugin deserves a page that converts.</h2>
+      <p>Join the waitlist and lock in the founding price — you'll be first to know when it launches.</p>
+      <form class="final-form" id="final-form">
+        <label for="final-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email</label>
+        <input type="email" id="final-email" placeholder="your@email.com" required autocomplete="email" />
+        <button type="submit" id="final-btn">Join the Waitlist — Get Founding Price</button>
+        <div class="final-form-success" id="final-success">
+          ✓ &nbsp;You're on the list! See you at launch.
+        </div>
+        <p class="final-microcopy" id="final-micro">Free to join · No spam, ever · Founding discount locked in</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="footer-logo">okoyeframer</a>
+    <div class="footer-right">
+      <a href="https://x.com/okoyeframer" target="_blank" class="footer-link">Twitter / X</a>
+      <span class="footer-copy">© 2026 · Built in Framer</span>
+    </div>
+  </footer>
+
+  <script>
+    // ── WAITLIST FORM HANDLER ──
+    // Captures email, stores it, then redirects to onboarding form
+    function handleWaitlistSubmit(email, btnEl, successEl, microEl) {
+      if (!email || !email.includes('@')) return;
+
+      btnEl.textContent = "One sec...";
+      btnEl.classList.add("loading");
+
+      // Store pending email so onboarding.html can pick it up
+      try {
+        sessionStorage.setItem('wl_pending_email', email);
+      } catch(e) {}
+
+      // Brief pause for feedback feel, then redirect to onboarding
+      setTimeout(() => {
+        window.location.href = 'onboarding.html';
+      }, 400);
+    }
+
+    document.getElementById("hero-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      handleWaitlistSubmit(
+        document.getElementById("hero-email").value,
+        document.getElementById("hero-btn"),
+        document.getElementById("hero-success"),
+        document.getElementById("hero-micro")
+      );
+    });
+
+    document.getElementById("card-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      handleWaitlistSubmit(
+        document.getElementById("card-email").value,
+        document.getElementById("card-btn"),
+        document.getElementById("card-success"),
+        null
+      );
+    });
+
+    document.getElementById("final-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      handleWaitlistSubmit(
+        document.getElementById("final-email").value,
+        document.getElementById("final-btn"),
+        document.getElementById("final-success"),
+        document.getElementById("final-micro")
+      );
+    });
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      });
+    });
+
+    // Scroll reveal + progress bar animation
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+
+          // Animate progress bar when it enters view
+          if (entry.target.id === "progress-wrap") {
+            setTimeout(() => {
+              document.getElementById("progress-fill").classList.add("animated");
+            }, 200);
+          }
+
+          // Stagger included items
+          if (entry.target.classList.contains("included-list") || entry.target.closest(".included-grid")) {
+            document.querySelectorAll(".included-item").forEach((item, i) => {
+              setTimeout(() => {
+                item.style.opacity = "1";
+                item.style.transform = "none";
+                item.style.transition = "opacity 0.4s ease, transform 0.4s ease";
+              }, i * 80);
+            });
+          }
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Scroll progress bar
+    const progressEl = document.getElementById("nav-progress");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressEl.style.width = pct + "%";
+    }, { passive: true });
+
+    // Card input focus style
+    const cardInput = document.getElementById("card-email");
+    if (cardInput) {
+      cardInput.addEventListener("focus", () => {
+        cardInput.style.background = "#f7f7f7";
+        cardInput.style.borderColor = "#1a1a1a";
+        cardInput.style.borderTopColor = "#111";
+        cardInput.style.boxShadow = "inset 0 3px 6px rgba(0,0,0,0.08), inset 0 1px 2px rgba(0,0,0,0.05), 0 0 0 3px rgba(0,0,0,0.07), 0 1px 0 rgba(255,255,255,0.9)";
+      });
+      cardInput.addEventListener("blur", () => {
+        cardInput.style.background = "#f0f0f0";
+        cardInput.style.borderColor = "#c8c8c8";
+        cardInput.style.borderTopColor = "#b8b8b8";
+        cardInput.style.boxShadow = "inset 0 3px 6px rgba(0,0,0,0.09), inset 0 1px 2px rgba(0,0,0,0.07), 0 1px 0 rgba(255,255,255,0.9)";
+      });
+    }
+    // Dark mode toggle
+    const html = document.documentElement;
+    const toggle = document.getElementById("theme-toggle");
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark") {
+      html.classList.add("dark");
+      // Clear any inline --text override so dark mode CSS var wins
+      html.style.removeProperty('--text');
+    }
+
+    toggle.addEventListener("click", () => {
+      html.classList.toggle("dark");
+      const isDark = html.classList.contains("dark");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      if (isDark) {
+        // Remove inline --text so dark mode stylesheet var takes over
+        html.style.removeProperty('--text');
+      } else {
+        // Restore light mode primary color if set by CMS
+        const cms = localStorage.getItem('cms_content');
+        if (cms) {
+          try {
+            const d = JSON.parse(cms);
+            if (d.primary_color) html.style.setProperty('--text', d.primary_color);
+          } catch(e) {}
+        }
+      }
+    });
+
+    // ── CMS LIVE PATCHER ──
+    // Runs on page load (reads localStorage) AND responds to postMessage from admin builder
+    (function initCMS() {
+
+      // ── APPLY DATA TO DOM ──────────────────────────────────────────────
+      function applyData(d) {
+        function setText(sel, val) { if (!val) return; const el = document.querySelector(sel); if (el) el.textContent = val; }
+        function setHTML(sel, val) { if (!val) return; const el = document.querySelector(sel); if (el) el.innerHTML = val; }
+        function setId(id, val)   { if (!val && val !== false) return; const el = document.getElementById(id); if (el) el.textContent = val; }
+
+        // NAV
+        if (d.nav_brand) { const el = document.querySelector('.nav-logo'); if (el) el.innerHTML = `<span class="nav-logo-dot"></span>${d.nav_brand}`; }
+        if (d.nav_tagline) setText('.nav-tagline', d.nav_tagline);
+        if (d.nav_cta) setText('.nav-cta', d.nav_cta);
+
+        // HERO
+        if (d.hero_badge) setHTML('.hero-badge', `<span class="dot"></span>${d.hero_badge}`);
+        if (d.hero_pre !== undefined || d.hero_em !== undefined || d.hero_post !== undefined) {
+          const h1 = document.querySelector('.hero h1');
+          if (h1) h1.innerHTML = `<span style="white-space:nowrap">${d.hero_pre || 'The'} <em>${d.hero_em || 'perfect showcase page'}</em> for</span><br>${d.hero_post || 'your Framer plugin.'}`;
+        }
+        setText('.hero-sub', d.hero_sub);
+        setId('hero-btn', d.hero_btn);
+        setId('hero-micro', d.hero_micro);
+
+        // PROOF BAR
+        if (d.show_proof === false) { const el = document.querySelector('.proof-bar'); if (el) el.style.display = 'none'; }
+        else if (d.show_proof === true) { const el = document.querySelector('.proof-bar'); if (el) el.style.display = ''; }
+        if (d.proof_count) { const el = document.querySelector('.proof-count'); if (el) el.textContent = d.proof_count; }
+        if (d.proof_count_lbl) {
+          const items = document.querySelectorAll('.proof-item');
+          if (items[0]) { const tn = Array.from(items[0].childNodes).find(n => n.nodeType === 3 && n.textContent.trim()); if (tn) tn.textContent = ' ' + d.proof_count_lbl; }
+        }
+        if (d.proof_items) {
+          const items = document.querySelectorAll('.proof-item');
+          d.proof_items.forEach((txt, i) => {
+            const el = items[i + 1];
+            if (el) { const tn = Array.from(el.childNodes).find(n => n.nodeType === 3); if (tn) tn.textContent = ' ' + txt; }
+          });
+        }
+
+        // SECTIONS PREVIEW
+        setText('.preview-header h2', d.sections_h);
+        setText('.preview-header p', d.sections_sub);
+        setText('.progress-label', d.prog_label);
+        setText('.progress-pct', d.prog_val);
+        setText('.progress-note', d.prog_note);
+        if (d.prog_badge) setHTML('.progress-badge', `<span class="dot"></span>${d.prog_badge}`);
+
+        // FEATURES
+        const featSection = document.querySelector('.features-section');
+        if (featSection) {
+          const fh = featSection.querySelector('h2'); if (fh && d.feat_h) fh.textContent = d.feat_h;
+          const fp = featSection.querySelector('p');  if (fp && d.feat_sub) fp.textContent = d.feat_sub;
+          if (d.features) {
+            const cards = featSection.querySelectorAll('.feature-card');
+            d.features.forEach((f, i) => {
+              if (cards[i]) {
+                const t = cards[i].querySelector('.feature-title'); if (t) t.textContent = f.title;
+                const desc = cards[i].querySelector('.feature-desc'); if (desc) desc.textContent = f.desc;
+              }
+            });
+          }
+        }
+
+        // PRICING
+        if (d.show_pricing === false) { const el = document.querySelector('.included-section'); if (el) el.style.display = 'none'; }
+        else if (d.show_pricing === true) { const el = document.querySelector('.included-section'); if (el) el.style.display = ''; }
+        setText('.included-section h2', d.pricing_h);
+        const incSecP = document.querySelector('.included-section > div > p'); if (incSecP && d.pricing_sub) incSecP.textContent = d.pricing_sub;
+        setText('.included-price', d.pricing_price);
+        setText('.included-price-orig', d.pricing_orig);
+        setText('.included-price-badge', d.pricing_badge);
+        setText('.included-card-label', d.pricing_clabel);
+        setText('.included-price-note', d.pricing_note);
+        setId('card-btn', d.pricing_btn);
+        setText('.included-card-guarantee', d.pricing_guarantee);
+        if (d.pricing_items) {
+          const rows = document.querySelectorAll('.included-item');
+          d.pricing_items.forEach((item, i) => {
+            if (rows[i]) {
+              const t = rows[i].querySelector('.included-item-text'); if (!t) return;
+              const firstNode = Array.from(t.childNodes).find(n => n.nodeType === 3); if (firstNode) firstNode.textContent = item.title;
+              const sub = t.querySelector('span'); if (sub) sub.textContent = item.desc;
+            }
+          });
+        }
+
+        // ABOUT
+        if (d.show_about === false) { const el = document.querySelector('.about-section'); if (el) el.style.display = 'none'; }
+        else if (d.show_about === true) { const el = document.querySelector('.about-section'); if (el) el.style.display = ''; }
+        setText('.about-name', d.about_name);
+        setText('.about-meta', d.about_meta);
+        if (d.about_avatar) { const el = document.querySelector('.about-avatar'); if (el) el.textContent = d.about_avatar; }
+        const statVals = document.querySelectorAll('.about-inner [style*="font-size:20px"]');
+        if (d.about_mrr && statVals[0]) statVals[0].textContent = d.about_mrr;
+        if (d.about_target && statVals[1]) statVals[1].textContent = d.about_target;
+        if (d.about_stage && statVals[2]) statVals[2].textContent = d.about_stage;
+        const statLbls = document.querySelectorAll('.about-inner [style*="font-size:11.5px"]');
+        if (d.about_stage_lbl && statLbls[2]) statLbls[2].textContent = d.about_stage_lbl;
+        setText('.about-text h3', d.about_h);
+        const aboutPs = document.querySelectorAll('.about-text p');
+        if (d.about_p1 && aboutPs[0]) aboutPs[0].textContent = d.about_p1;
+        if (d.about_p2 && aboutPs[1]) aboutPs[1].textContent = d.about_p2;
+        if (d.about_p3 && aboutPs[2]) aboutPs[2].textContent = d.about_p3;
+        if (d.about_xbtn) setText('.about-x-link', d.about_xbtn);
+
+        // FAQ
+        setText('.faq-section h2', d.faq_h);
+        if (d.faq && d.faq.length) {
+          const faqList = document.querySelector('.faq-list');
+          if (faqList) {
+            faqList.innerHTML = d.faq.map(item => `
+              <div class="faq-item">
+                <button class="faq-q">${item.q}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+                <div class="faq-a"><p>${item.a}</p></div>
+              </div>`).join('');
+            faqList.querySelectorAll('.faq-q').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const it = btn.closest('.faq-item'), isOpen = it.classList.contains('open');
+                faqList.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                if (!isOpen) it.classList.add('open');
+              });
+            });
+          }
+        }
+
+        // FINAL CTA
+        if (d.cta_badge) setHTML('.final-cta-inner .hero-badge', `<span class="dot"></span>${d.cta_badge}`);
+        setText('.final-cta h2', d.cta_h);
+        const ctaP = document.querySelector('.final-cta p'); if (ctaP && d.cta_sub) ctaP.textContent = d.cta_sub;
+        setId('final-btn', d.cta_btn);
+        setId('final-micro', d.cta_micro);
+
+        // FOOTER
+        if (d.footer_copy) { const el = document.querySelector('.footer-copy'); if (el) el.textContent = d.footer_copy; }
+
+        // STYLE — use --brand so dark mode can still control --text independently
+        if (d.primary_color) {
+          document.documentElement.style.setProperty('--accent', d.primary_color);
+          // Only set --text if NOT in dark mode — dark mode manages its own --text
+          if (!document.documentElement.classList.contains('dark')) {
+            document.documentElement.style.setProperty('--text', d.primary_color);
+          }
+        }
+        if (d.accent_color)  { document.documentElement.style.setProperty('--green', d.accent_color); }
+        if (d.font_size)     { document.body.style.fontSize = d.font_size + 'px'; }
+        if (d.border_radius) {
+          document.querySelectorAll('.section-card, .included-card, .feature-icon, .progress-bar-wrap, .about-profile, .browser-wrap').forEach(el => { el.style.borderRadius = d.border_radius + 'px'; });
+        }
+      }
+
+      // ── INITIAL LOAD FROM LOCALSTORAGE ────────────────────────────────
+      const raw = localStorage.getItem('cms_content');
+      if (raw) { try { applyData(JSON.parse(raw)); } catch(e) {} }
+
+      // ── POSTMESSAGE LISTENER (from admin builder) ─────────────────────
+      window.addEventListener('message', e => {
+        if (e.data && e.data.type === 'cms_update') {
+          try { applyData(e.data.data); } catch(err) {}
+        }
+      });
+
+      // ── EDIT MODE (click-to-select) ───────────────────────────────────
+      // Only activate when loaded inside the admin iframe
+      if (window.parent !== window) {
+        document.documentElement.classList.add('cms-edit-mode');
+
+        // Inject styles
+        const editStyle = document.createElement('style');
+        editStyle.textContent = `
+          .cms-edit-mode * { cursor: default !important; }
+          .cms-edit-mode a, .cms-edit-mode button { pointer-events: none !important; }
+          .cms-hover-target { outline: 2px solid rgba(37,99,235,0.5) !important; outline-offset: 2px; }
+          .cms-hover-label {
+            position: fixed; z-index: 99999;
+            background: #2563eb; color: #fff;
+            font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600;
+            padding: 3px 8px; border-radius: 4px;
+            pointer-events: none; white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+          }
+          .cms-selected { outline: 2px solid #2563eb !important; outline-offset: 2px; }
+        `;
+        document.head.appendChild(editStyle);
+
+        // Map DOM elements to section IDs
+        const EDIT_MAP = [
+          { sel: 'nav',                id: 'nav',   label: 'Nav' },
+          { sel: '.hero',              id: 'hero',  label: 'Hero' },
+          { sel: '.hero-badge',        id: 'hero',  label: 'Hero Badge' },
+          { sel: '.hero h1',           id: 'hero',  label: 'Headline' },
+          { sel: '.hero-sub',          id: 'hero',  label: 'Subheading' },
+          { sel: '#hero-btn',          id: 'hero',  label: 'Hero Button' },
+          { sel: '.proof-bar',         id: 'proof', label: 'Proof Bar' },
+          { sel: '.preview-section',   id: 'secs',  label: 'Sections Preview' },
+          { sel: '.progress-bar-wrap', id: 'secs',  label: 'Progress Bar' },
+          { sel: '.features-section',  id: 'feats', label: 'Features' },
+          { sel: '.feature-card',      id: 'feats', label: 'Feature Card' },
+          { sel: '.included-section',  id: 'price', label: 'Pricing' },
+          { sel: '.included-card',     id: 'price', label: 'Price Card' },
+          { sel: '.about-section',     id: 'about', label: 'About' },
+          { sel: '.about-profile',     id: 'about', label: 'Profile Card' },
+          { sel: '.about-text',        id: 'about', label: 'About Text' },
+          { sel: '.faq-section',       id: 'faq',   label: 'FAQ' },
+          { sel: '.faq-item',          id: 'faq',   label: 'FAQ Item' },
+          { sel: '.final-cta',         id: 'cta',   label: 'Final CTA' },
+          { sel: 'footer',             id: 'footer',label: 'Footer' },
+        ];
+
+        // Create label element — body exists since script is at end of body
+        const labelEl = document.createElement('div');
+        labelEl.className = 'cms-hover-label';
+        labelEl.style.display = 'none';
+        document.body.appendChild(labelEl);
+
+        function getMapping(target) {
+          for (let i = EDIT_MAP.length - 1; i >= 0; i--) {
+            const m = EDIT_MAP[i];
+            const found = document.querySelectorAll(m.sel);
+            for (const el of found) {
+              if (el === target || el.contains(target)) return m;
+            }
+          }
+          return null;
+        }
+
+        document.addEventListener('mouseover', e => {
+          const map = getMapping(e.target);
+          if (!map) {
+            document.querySelectorAll('.cms-hover-target').forEach(el => el.classList.remove('cms-hover-target'));
+            labelEl.style.display = 'none';
+            return;
+          }
+          const targetEl = document.querySelector(map.sel);
+          document.querySelectorAll('.cms-hover-target').forEach(el => el.classList.remove('cms-hover-target'));
+          if (targetEl) targetEl.classList.add('cms-hover-target');
+          labelEl.textContent = map.label;
+          labelEl.style.display = 'block';
+          const rect = (targetEl || e.target).getBoundingClientRect();
+          labelEl.style.top  = Math.max(4, rect.top - 24) + 'px';
+          labelEl.style.left = rect.left + 'px';
+        });
+
+        document.addEventListener('mouseout', () => {
+          document.querySelectorAll('.cms-hover-target').forEach(el => el.classList.remove('cms-hover-target'));
+          labelEl.style.display = 'none';
+        });
+
+        document.addEventListener('click', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          const map = getMapping(e.target);
+          if (!map) return;
+          document.querySelectorAll('.cms-selected').forEach(el => el.classList.remove('cms-selected'));
+          const targetEl = document.querySelector(map.sel);
+          if (targetEl) targetEl.classList.add('cms-selected');
+          window.parent.postMessage({ type: 'cms_select', section: map.id }, '*');
+        }, true);
+      }
+
+    })();
+  </script>
 
 </body>
 </html>
