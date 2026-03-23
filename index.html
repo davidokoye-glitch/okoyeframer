@@ -2277,9 +2277,35 @@
         }
       }
 
+      // ── SUPABASE CONFIG ───────────────────────────────────────────────
+      const SB_URL = 'https://yhdikxypqgxskbotlvee.supabase.co';
+      const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InloZGlreHlwcWd4c2tib3RsdmVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNTE1MzksImV4cCI6MjA4OTgyNzUzOX0.lSNpM_ryMpmJgHHAeXSqgLnQktCtskhh6pVlwy2-Mxs';
+
+      // ── FETCH CMS FROM SUPABASE ───────────────────────────────────────
+      async function fetchFromCloud() {
+        try {
+          const r = await fetch(`${SB_URL}/rest/v1/cms_settings?key=eq.cms_content&select=value`, {
+            headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+          });
+          if (!r.ok) return null;
+          const rows = await r.json();
+          return (rows && rows.length > 0) ? rows[0].value : null;
+        } catch(e) { return null; }
+      }
+
       // ── INITIAL LOAD FROM LOCALSTORAGE ────────────────────────────────
       const raw = localStorage.getItem('cms_content');
       if (raw) { try { applyData(JSON.parse(raw)); } catch(e) {} }
+
+      // Also try cloud — applies on top if available (keeps site fresh on Vercel)
+      fetchFromCloud().then(cloudData => {
+        if (cloudData) {
+          try {
+            localStorage.setItem('cms_content', JSON.stringify(cloudData));
+            applyData(cloudData);
+          } catch(e) {}
+        }
+      });
 
       // ── POSTMESSAGE LISTENER (from admin builder) ─────────────────────
       window.addEventListener('message', e => {

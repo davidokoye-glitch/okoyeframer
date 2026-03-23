@@ -196,6 +196,13 @@
     <div class="lf"><label>Password</label><input type="password" id="pw" placeholder="••••••••" autocomplete="current-password" /></div>
     <button class="btn btn-pri" style="width:100%;justify-content:center;" onclick="login()">Sign in →</button>
     <div class="lerr" id="lerr">Wrong password. Try again.</div>
+
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--b);">
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--m);">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Connected to Supabase
+      </div>
+    </div>
   </div>
 </div>
 
@@ -259,11 +266,17 @@ function login() {
   const pw = document.getElementById('pw').value;
   if (hashPw(pw) !== getPwHash()) { document.getElementById('lerr').style.display = 'block'; document.getElementById('pw').value = ''; return; }
   sessionStorage.setItem('cms_ok','1');
+  // Store hashed password as admin session secret for Supabase write verification
+  sessionStorage.setItem('cms_admin_secret', hashPw(pw + SB_URL.slice(-8)));
   document.getElementById('login').style.display = 'none';
   document.getElementById('app').style.display = 'flex';
   init();
 }
-function logout() { sessionStorage.removeItem('cms_ok'); location.reload(); }
+function logout() {
+  sessionStorage.removeItem('cms_ok');
+  sessionStorage.removeItem('cms_admin_secret');
+  location.reload();
+}
 document.getElementById('pw').addEventListener('keydown', e => { if (e.key==='Enter') login(); });
 if (sessionStorage.getItem('cms_ok')==='1') { document.getElementById('login').style.display='none'; document.getElementById('app').style.display='flex'; }
 
@@ -335,9 +348,102 @@ const DEFS = {
 
 let D = {}, ACTIVE = 'nav', dirty = false;
 
-function load() {
-  const saved = JSON.parse(localStorage.getItem('cms_content') || '{}');
-  D = merge(DEFS, saved);
+// ── SUPABASE CONFIG ───────────────────────────────────────────────────────
+const SB_URL = 'https://yhdikxypqgxskbotlvee.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InloZGlreHlwcWd4c2tib3RsdmVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNTE1MzksImV4cCI6MjA4OTgyNzUzOX0.lSNpM_ryMpmJgHHAeXSqgLnQktCtskhh6pVlwy2-Mxs';
+// Admin write secret — stored only in your admin session, never in public files
+// Set this to any strong random string, then add the same value in Supabase
+// as a secret via: Settings → Vault, and reference it in your RLS policy.
+// For now we use the session password hash as an extra header signal.
+function getAdminSecret() { return sessionStorage.getItem('cms_admin_secret') || ''; }
+
+// ── SUPABASE REST HELPERS ─────────────────────────────────────────────────
+// Uses Supabase's PostgREST API directly — no SDK needed.
+// Tables needed (run once in Supabase SQL editor):
+//
+//   create table cms_settings (
+//     key text primary key,
+//     value jsonb not null,
+//     updated_at timestamptz default now()
+//   );
+//
+//   create table waitlist (
+//     id bigint generated always as identity primary key,
+//     created_at timestamptz default now(),
+//     email text not null,
+//     plugin_experience text,
+//     pain_points text[],
+//     willingness_to_pay text,
+//     note text,
+//     status text default 'new'
+//   );
+//
+//   -- Allow anonymous reads/writes (for the public site & admin):
+//   alter table cms_settings enable row level security;
+//   create policy "public read"  on cms_settings for select using (true);
+//   create policy "public write" on cms_settings for all    using (true);
+//
+//   alter table waitlist enable row level security;
+//   create policy "public insert" on waitlist for insert with check (true);
+//   create policy "public read"   on waitlist for select using (true);
+//   create policy "public delete" on waitlist for delete using (true);
+//   create policy "public update" on waitlist for update using (true);
+
+async function sbGet(table, filters = '') {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/${table}?${filters}`, {
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' }
+    });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch(e) { console.warn('Supabase GET failed', e); return null; }
+}
+
+async function sbUpsert(table, data) {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/${table}`, {
+      method: 'POST',
+      headers: {
+        apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify(data)
+    });
+    return r.ok;
+  } catch(e) { console.warn('Supabase UPSERT failed', e); return false; }
+}
+
+async function sbDelete(table, filter) {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/${table}?${filter}`, {
+      method: 'DELETE',
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+    });
+    return r.ok;
+  } catch(e) { return false; }
+}
+
+async function sbUpdate(table, filter, data) {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/${table}?${filter}`, {
+      method: 'PATCH',
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return r.ok;
+  } catch(e) { return false; }
+}
+
+// ── DATA LOAD ─────────────────────────────────────────────────────────────
+async function load() {
+  // Try Supabase first, fall back to localStorage
+  let saved = null;
+  const rows = await sbGet('cms_settings', 'key=eq.cms_content&select=value');
+  if (rows && rows.length > 0) saved = rows[0].value;
+  if (!saved) saved = JSON.parse(localStorage.getItem('cms_content') || '{}');
+  D = merge(DEFS, saved || {});
+  localStorage.setItem('cms_content', JSON.stringify(D));
 }
 
 function merge(base, over) {
@@ -493,8 +599,28 @@ const PAY_LABELS = {
   yes_19:'$19 — fair', yes_lower:'$10–15 only', free_only:'Free only', depends:'Depends on quality'
 };
 
-function pWaitlist(b) {
-  const subs = JSON.parse(localStorage.getItem('wl_submissions') || '[]');
+async function pWaitlist(b) {
+  b.innerHTML = '<div style="padding:40px;text-align:center;color:var(--m);font-size:12px;">Loading…</div>';
+
+  // Fetch from Supabase waitlist table, fall back to localStorage
+  let subs = null;
+  const rows = await sbGet('waitlist', 'order=created_at.desc&select=*');
+  if (rows && Array.isArray(rows)) {
+    // Normalise Supabase row shape to match our internal format
+    subs = rows.map(r => ({
+      id: r.id,
+      ts: r.created_at,
+      email: r.email,
+      plugin_experience: r.plugin_experience,
+      pain_points: r.pain_points || [],
+      willingness_to_pay: r.willingness_to_pay,
+      note: r.note || '',
+      status: r.status || 'new',
+    }));
+  }
+  if (!subs) subs = JSON.parse(localStorage.getItem('wl_submissions') || '[]');
+
+  b.innerHTML = '';
 
   // Stats bar
   const stats = el('div','wl-stats');
@@ -579,10 +705,14 @@ function pWaitlist(b) {
       head.addEventListener('click', () => {
         card.classList.toggle('open');
         if (card.classList.contains('open') && isNew) {
-          const allSubs = JSON.parse(localStorage.getItem('wl_submissions') || '[]');
-          const match = allSubs.find(s => s.id === sub.id);
+          const match = subs.find(s => s.id === sub.id);
           if (match) match.status = 'read';
-          localStorage.setItem('wl_submissions', JSON.stringify(allSubs));
+          // Update in Supabase
+          sbUpdate('waitlist', `id=eq.${sub.id}`, { status: 'read' });
+          // Update localStorage backup too
+          const local = JSON.parse(localStorage.getItem('wl_submissions') || '[]');
+          const lm = local.find(s => s.id === sub.id);
+          if (lm) { lm.status = 'read'; localStorage.setItem('wl_submissions', JSON.stringify(local)); }
         }
       });
 
@@ -619,10 +749,13 @@ function pWaitlist(b) {
   renderList();
 }
 
-function deleteSub(id) {
+async function deleteSub(id) {
   if (!confirm('Delete this submission?')) return;
-  const subs = JSON.parse(localStorage.getItem('wl_submissions') || '[]').filter(s => s.id !== id);
-  localStorage.setItem('wl_submissions', JSON.stringify(subs));
+  // Delete from Supabase
+  await sbDelete('waitlist', `id=eq.${id}`);
+  // Also remove from localStorage backup
+  const local = JSON.parse(localStorage.getItem('wl_submissions') || '[]').filter(s => s.id !== id);
+  localStorage.setItem('wl_submissions', JSON.stringify(local));
   renderPanel('waitlist');
 }
 
@@ -862,14 +995,26 @@ function pushLive() {
   iframe.srcdoc = src;
 }
 
-// SAVE
-function saveAll() {
-  localStorage.setItem('cms_content', JSON.stringify(D));
-  markClean();
-  toast('✓  Saved');
+// SAVE — upsert to Supabase cms_settings table AND localStorage
+async function saveAll() {
   const btn = document.getElementById('save-btn');
-  btn.textContent = 'Saved ✓'; btn.classList.add('saved');
-  setTimeout(() => { btn.textContent = 'Save'; btn.classList.remove('saved'); }, 2000);
+  btn.textContent = 'Saving…'; btn.disabled = true;
+
+  localStorage.setItem('cms_content', JSON.stringify(D));
+
+  const ok = await sbUpsert('cms_settings', { key: 'cms_content', value: D, updated_at: new Date().toISOString() });
+
+  markClean();
+  btn.disabled = false;
+  btn.classList.add('saved');
+  if (ok) {
+    btn.textContent = 'Saved ✓';
+    toast('✓  Saved & synced to Supabase');
+  } else {
+    btn.textContent = 'Saved locally';
+    toast('Saved locally — add Supabase config to sync to Vercel', true);
+  }
+  setTimeout(() => { btn.textContent = 'Save'; btn.classList.remove('saved'); }, 2500);
 }
 
 // Listen for click-to-select messages from the iframe

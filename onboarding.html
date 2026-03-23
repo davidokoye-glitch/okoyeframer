@@ -557,7 +557,7 @@
 
   function goBack(from) { showStep(from - 1); }
 
-  function goNext(from) {
+  async function goNext(from) {
     // Validate
     if (from === 1) {
       const email = document.getElementById('q-email').value.trim();
@@ -588,8 +588,12 @@
       err.classList.remove('show');
       answers.note = document.getElementById('q-note').value.trim();
 
-      // SAVE submission to localStorage
-      saveSubmission();
+      // Show loading state while saving
+      const nextBtn = document.querySelector('#step-4 .btn-next');
+      nextBtn.textContent = 'Saving…';
+      nextBtn.disabled = true;
+
+      await saveSubmission();
       showStep(5); // done
       return;
     }
@@ -615,24 +619,46 @@
     if (answers.q3.length) err.classList.remove('show');
   }
 
-  function saveSubmission() {
+  // ── SUPABASE CONFIG ────────────────────────────────────────────────────
+  const SB_URL = 'https://yhdikxypqgxskbotlvee.supabase.co';
+  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InloZGlreHlwcWd4c2tib3RsdmVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNTE1MzksImV4cCI6MjA4OTgyNzUzOX0.lSNpM_ryMpmJgHHAeXSqgLnQktCtskhh6pVlwy2-Mxs';
+
+  async function saveSubmission() {
+    const entry = {
+      email:              answers.email,
+      plugin_experience:  answers.q2,
+      pain_points:        answers.q3,
+      willingness_to_pay: answers.q4,
+      note:               answers.note || null,
+      status:             'new',
+    };
+
+    let cloudOk = false;
     try {
-      const existing = JSON.parse(localStorage.getItem('wl_submissions') || '[]');
-      const entry = {
-        id: Date.now(),
-        ts: new Date().toISOString(),
-        email: answers.email,
-        plugin_experience: answers.q2,
-        pain_points: answers.q3,
-        willingness_to_pay: answers.q4,
-        note: answers.note,
-        status: 'new'
-      };
-      existing.unshift(entry); // newest first
-      localStorage.setItem('wl_submissions', JSON.stringify(existing));
+      const r = await fetch(`${SB_URL}/rest/v1/waitlist`, {
+        method:  'POST',
+        headers: {
+          apikey:         SB_KEY,
+          Authorization:  `Bearer ${SB_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer:         'return=minimal',
+        },
+        body: JSON.stringify(entry),
+      });
+      cloudOk = r.ok;
+      if (!r.ok) console.warn('Supabase insert failed:', await r.text());
     } catch(e) {
-      console.error('Could not save submission', e);
+      console.warn('Supabase request failed:', e);
     }
+
+    // localStorage fallback
+    try {
+      const local = JSON.parse(localStorage.getItem('wl_submissions') || '[]');
+      local.unshift({ ...entry, id: Date.now(), ts: new Date().toISOString() });
+      localStorage.setItem('wl_submissions', JSON.stringify(local));
+    } catch(e) {}
+
+    if (!cloudOk) console.warn('Saved to localStorage only.');
   }
 
   // Enter key support
